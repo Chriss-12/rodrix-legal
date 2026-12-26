@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conectando TikTok · Rodrix Social</title>
+<meta name="referrer" content="no-referrer">
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;line-height:1.6;color:#222;text-align:center}a.btn{display:inline-block;margin-top:16px;padding:10px 18px;border-radius:8px;background:#fe2c55;color:#fff;text-decoration:none}</style></head>
+<body>
+<h1>Conectando con tu panel…</h1>
+<p id="msg">Te estamos llevando de vuelta a tu panel local.</p>
+<a id="go" class="btn" href="#">Volver al panel</a>
+<script>
+// TikTok exige un redirect https; esta página solo reenvía la respuesta
+// (code/state o error) al panel que corre en tu propio equipo.
+var target = "http://127.0.0.1:8088/api/tiktok/callback" + location.search;
+document.getElementById("go").href = target;
+if (location.search) { location.replace(target); }
+else { document.getElementById("msg").textContent = "No llegó ninguna respuesta de TikTok."; }
+</script>
+</body></html>
